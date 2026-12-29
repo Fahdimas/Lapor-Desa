@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block isi %}
+<div class="masuk">
+<section class="sisi"><h1>Suara warga, sampai ke desa</h1><ul><li>Foto masalah di sekitarmu</li><li>Tandai lokasinya</li><li>Pantau sampai selesai</li></ul></section>
+<section class="isi"><h2>Masuk atau daftar</h2><p>Cukup pakai akun Google. Kalau belum pernah masuk, akunmu langsung terdaftar.</p>
+<a class="google" href="/login"><img src="https://developers.google.com/identity/images/g-logo.png" alt="" width="20" height="20">Lanjutkan dengan Google</a>
+<p class="kecil">Kami hanya memakai alamat emailmu untuk mengenali laporanmu.</p>
+{% if DEV %}<details class="kecil"><summary>Login uji lokal</summary><form class="f" method="post" action="/dev-login"><input type="hidden" name="csrf" value="{{session.csrf}}"><input type="email" name="email" aria-label="Email" placeholder="email@contoh.com" required><button>Masuk</button></form></details>{% endif %}
+</section></div>
+{% endblock %}

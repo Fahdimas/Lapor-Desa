@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% block isi %}
+{% macro tersembunyi() %}<input type="hidden" name="csrf" value="{{session.csrf}}">{% for k in ['kategori','status','dari','sampai'] %}<input type="hidden" name="{{k}}" value="{{a.get(k,'')}}">{% endfor %}{% endmacro %}
+<div class="angka"><div><b>{{rows|length}}</b>Total</div>{% for s in STATUS %}<div><b>{{rows|selectattr("status","equalto",s)|list|length}}</b>{{s|capitalize}}</div>{% endfor %}</div>
+<form class="f" action="/admin"><h2>Saring laporan</h2>
+<select name="kategori" aria-label="Kategori"><option value="">Semua kategori</option>{% for k in KATEGORI %}<option {{'selected' if a.get('kategori')==k}}>{{k}}</option>{% endfor %}</select>
+<select name="status" aria-label="Status"><option value="">Semua status</option>{% for s in STATUS %}<option {{'selected' if a.get('status')==s}}>{{s}}</option>{% endfor %}</select>
+<label>Dari<input type="date" name="dari" value="{{a.get('dari','')}}"></label><label>Sampai<input type="date" name="sampai" value="{{a.get('sampai','')}}"></label><button>Terapkan</button></form>
+<form class="f" method="post" action="/admin/rekap">{{tersembunyi()}}<input name="fokus" placeholder="Fokus rekap (opsional)"><button>Buat ringkasan AI</button></form>
+<form class="f" method="post">{{tersembunyi()}}<label>Ringkasan (periksa dan sunting sebelum diunduh)<textarea name="ringkasan" rows="10">{{ringkasan or ''}}</textarea></label>
+<button formaction="/admin/unduh/pdf">Unduh PDF</button> <button formaction="/admin/unduh/xlsx">Unduh Excel</button></form>
+<h2>{{rows|length}} laporan</h2>
+{% for r in rows %}<article class="{{r.status}}"><strong>{{r.kode}}</strong>, {{r.kategori}}, {{r.dibuat[:10]}} <span class="tanda">{{r.status}}</span><p>{{r.deskripsi}}</p><img src="/foto/{{r.id}}" alt="Foto laporan">
+<p><a href="https://www.google.com/maps?q={{r.lat}},{{r.lng}}" target="_blank" rel="noopener">Buka di Google Maps</a></p>
+<form method="post" action="/admin/laporan/{{r.id}}"><input type="hidden" name="csrf" value="{{session.csrf}}"><select name="status" aria-label="Status">{% for s in STATUS %}<option {{'selected' if r.status==s}}>{{s}}</option>{% endfor %}</select>
+<textarea name="catatan" placeholder="Catatan tindak lanjut">{{r.catatan}}</textarea><button>Simpan</button></form></article>{% endfor %}{% endblock %}

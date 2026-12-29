@@ -1,0 +1,7 @@
+flask
+authlib
+requests
+python-dotenv
+openpyxl
+reportlab<5
+psycopg[binary]
