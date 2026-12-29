@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block isi %}
+<form class="f" method="post"><h2>Profil saya</h2><p>{{session.email}} ({{'Admin desa' if admin else 'Warga'}}){% if not admin %}, {{jumlah}} laporan{% endif %}</p>
+<input type="hidden" name="csrf" value="{{session.csrf}}">
+<label>Nama lengkap<input name="nama" maxlength="80" value="{{p.nama if p else ''}}"></label>
+<label>Nomor HP<input name="hp" type="tel" maxlength="20" value="{{p.hp if p else ''}}"></label>
+<label>Dusun / alamat singkat<input name="dusun" maxlength="80" value="{{p.dusun if p else ''}}"></label>
+<button>Simpan profil</button></form>{% endblock %}

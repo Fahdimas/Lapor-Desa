@@ -54,9 +54,15 @@ c = sambung()
 c.execute(f"""CREATE TABLE IF NOT EXISTS laporan(id {'SERIAL' if PG else 'INTEGER'} PRIMARY KEY, kode TEXT UNIQUE,
   email TEXT, kategori TEXT, deskripsi TEXT, lat REAL, lng REAL, foto {'BYTEA' if PG else 'BLOB'}, mime TEXT,
   status TEXT DEFAULT 'diterima', catatan TEXT DEFAULT '', dibuat TEXT, embedding TEXT)""".replace("REAL", "DOUBLE PRECISION"))
+c.execute("CREATE TABLE IF NOT EXISTS profil(email TEXT PRIMARY KEY, nama TEXT, hp TEXT, dusun TEXT)")
+c.execute(f"CREATE TABLE IF NOT EXISTS riwayat(id {'SERIAL' if PG else 'INTEGER'} PRIMARY KEY, laporan_id INTEGER, status TEXT, catatan TEXT, waktu TEXT)")
 c.commit(); c.close()
 KOL = "id,kode,email,kategori,deskripsi,lat,lng,status,catatan,dibuat,embedding"
 MIME = {".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png", ".webp": "image/webp"}
+
+def sekarang(): return datetime.now(WIB).strftime("%Y-%m-%d %H:%M:%S")
+def catat(i, status, catatan):
+    q("INSERT INTO riwayat(laporan_id,status,catatan,waktu) VALUES(?,?,?,?)", (i, status, catatan, sekarang()))
 
 def admin(): return session.get("email") in ADMINS
 
@@ -124,10 +130,38 @@ def warga():
             q("INSERT INTO laporan(kode,email,kategori,deskripsi,lat,lng,foto,mime,dibuat) VALUES(?,?,?,?,?,?,?,?,?)",
               (kode, session["email"], f["kategori"], desk, lat, lng, foto.read(), MIME[ext],
                datetime.now(WIB).strftime("%Y-%m-%d %H:%M:%S")))
+            catat(q("SELECT id FROM laporan WHERE kode=?", (kode,)).fetchone()["id"], "diterima", "Laporan dikirim")
             g.db.commit(); flash(f"Laporan terkirim dengan kode {kode}.")
         return redirect(url_for("warga"))
+    return render_template("warga.html")
+
+@app.get("/riwayat")
+@wajib()
+def riwayat():
     rows = q(f"SELECT {KOL} FROM laporan WHERE email=? ORDER BY id DESC", (session["email"],)).fetchall()
-    return render_template("warga.html", rows=rows)
+    return render_template("riwayat.html", rows=rows)
+
+@app.get("/laporan/<int:i>")
+@wajib()
+def detail(i):
+    r = q(f"SELECT {KOL} FROM laporan WHERE id=?", (i,)).fetchone()
+    if not r or not (admin() or r["email"] == session["email"]): abort(404)
+    jejak = q("SELECT * FROM riwayat WHERE laporan_id=? ORDER BY id", (i,)).fetchall()
+    pelapor = q("SELECT * FROM profil WHERE email=?", (r["email"],)).fetchone()
+    return render_template("detail.html", r=r, jejak=jejak, pelapor=pelapor)
+
+@app.route("/profil", methods=["GET", "POST"])
+@wajib()
+def profil():
+    if request.method == "POST":
+        isi = [request.form.get(k, "").strip()[:80] for k in ("nama", "hp", "dusun")]
+        q("INSERT INTO profil(email,nama,hp,dusun) VALUES(?,?,?,?) ON CONFLICT(email) DO UPDATE SET nama=excluded.nama, hp=excluded.hp, dusun=excluded.dusun",
+          (session["email"], *isi))
+        g.db.commit(); flash("Profil disimpan.")
+        return redirect(url_for("profil"))
+    p = q("SELECT * FROM profil WHERE email=?", (session["email"],)).fetchone()
+    jumlah = q("SELECT COUNT(*) AS n FROM laporan WHERE email=?", (session["email"],)).fetchone()["n"]
+    return render_template("profil.html", p=p, jumlah=jumlah)
 
 @app.get("/foto/<int:i>")
 @wajib()
@@ -154,6 +188,7 @@ def dashboard():
 def ubah(i):
     if request.form["status"] not in STATUS: abort(400)
     q("UPDATE laporan SET status=?, catatan=? WHERE id=?", (request.form["status"], request.form["catatan"][:500], i))
+    catat(i, request.form["status"], request.form["catatan"][:500])
     g.db.commit(); flash("Perubahan disimpan.")
     return redirect(url_for("dashboard"))
 

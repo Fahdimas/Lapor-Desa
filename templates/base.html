@@ -26,6 +26,10 @@ article img{max-width:100%;width:260px;border-radius:10px;display:block;margin:1
 .tanda{float:right;font-size:13px;font-weight:600;background:#eef3fb;border-radius:999px;padding:2px 12px}
 header span{overflow:hidden;text-overflow:ellipsis;max-width:45vw}
 @media(max-width:500px){.angka{grid-template-columns:1fr 1fr}}
+nav{display:flex;justify-content:center;gap:8px;padding:10px;background:#fff;border-bottom:1px solid #d8e0ef}
+nav a{padding:6px 18px;border-radius:999px;background:#eef3fb;color:#0f2a5c;font-weight:600;text-decoration:none}
+.jejak{list-style:none;padding:0 0 0 18px;border-left:3px solid #f2b705}.jejak li{margin:0 0 14px}
 </style>
 <header><strong style="display:flex;align-items:center;gap:8px"><img src="/logo.png" alt="" width="44" height="44">Lapor Desa Batah Timur</strong>{% if session.email %}<form method="post" action="/logout"><span>{{session.email}}</span><input type="hidden" name="csrf" value="{{session.csrf}}"><button>Keluar</button></form>{% endif %}</header>
+{% if session.email %}<nav>{% if admin %}<a href="/admin">Dashboard</a>{% else %}<a href="/warga">Lapor</a><a href="/riwayat">Riwayat</a>{% endif %}<a href="/profil">Profil</a></nav>{% endif %}
 <main style="{{'max-width:920px' if not session.email}}">{% for m in get_flashed_messages() %}<article role="status">{{m}}</article>{% endfor %}{% block isi %}{% endblock %}</main></html>

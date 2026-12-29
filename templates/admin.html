@@ -10,6 +10,6 @@
 <button formaction="/admin/unduh/pdf">Unduh PDF</button> <button formaction="/admin/unduh/xlsx">Unduh Excel</button></form>
 <h2>{{rows|length}} laporan</h2>
 {% for r in rows %}<article class="{{r.status}}"><strong>{{r.kode}}</strong>, {{r.kategori}}, {{r.dibuat[:10]}} <span class="tanda">{{r.status}}</span><p>{{r.deskripsi}}</p><img src="/foto/{{r.id}}" alt="Foto laporan">
-<p><a href="https://www.google.com/maps?q={{r.lat}},{{r.lng}}" target="_blank" rel="noopener">Buka di Google Maps</a></p>
+<p><a href="https://www.google.com/maps?q={{r.lat}},{{r.lng}}" target="_blank" rel="noopener">Buka di Google Maps</a> | <a href="/laporan/{{r.id}}">Detail dan riwayat</a></p>
 <form method="post" action="/admin/laporan/{{r.id}}"><input type="hidden" name="csrf" value="{{session.csrf}}"><select name="status" aria-label="Status">{% for s in STATUS %}<option {{'selected' if r.status==s}}>{{s}}</option>{% endfor %}</select>
 <textarea name="catatan" placeholder="Catatan tindak lanjut">{{r.catatan}}</textarea><button>Simpan</button></form></article>{% endfor %}{% endblock %}

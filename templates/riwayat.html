@@ -1,0 +1,3 @@
+{% extends "base.html" %}{% block isi %}<h2>Riwayat laporan saya</h2>
+{% for r in rows %}<article class="{{r.status}}"><strong>{{r.kode}}</strong>, {{r.kategori}} <span class="tanda">{{r.status}}</span><p>{{r.dibuat[:16]}}</p><p>{{r.deskripsi}}</p><a href="/laporan/{{r.id}}">Lihat riwayat penanganan</a></article>
+{% else %}<p>Belum ada laporan. <a href="/warga">Buat laporan pertama</a>.</p>{% endfor %}{% endblock %}

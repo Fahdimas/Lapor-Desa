@@ -22,6 +22,4 @@ c.width=b.width*k;c.height=b.height*k;c.getContext('2d').drawImage(b,0,0,c.width
 c.toBlob(x=>{const d=new DataTransfer();d.items.add(new File([x],'foto.jpg',{type:'image/jpeg'}));e.target.files=d.files},'image/jpeg',.8)};
 </script>
 <textarea name="deskripsi" maxlength="500" placeholder="Ceritakan masalahnya" required></textarea><button>Kirim laporan</button></form>
-<h2>Laporan saya</h2>
-{% for r in rows %}<article class="{{r.status}}"><strong>{{r.kode}}</strong>, {{r.kategori}} <span class="tanda">{{r.status}}</span><p>{{r.deskripsi}}</p><img src="/foto/{{r.id}}" alt="Foto laporan">{% if r.catatan %}<p>Tindak lanjut: {{r.catatan}}</p>{% endif %}</article>
-{% else %}<p>Belum ada laporan. Kirim yang pertama lewat form di atas.</p>{% endfor %}{% endblock %}
+{% endblock %}
