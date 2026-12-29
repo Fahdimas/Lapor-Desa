@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block isi %}
+<div class="f" style="text-align:center"><img src="/logo.png" alt="Logo Lapor Desa Batah Timur" style="width:240px;max-width:100%"><h1>Tentang Lapor Desa Batah Timur</h1>
+<p>Sistem pelaporan warga Desa Batah Timur, Kec. Kwanyar, Kab. Bangkalan. Warga bisa melaporkan masalah di lingkungan dan memantau penanganannya lewat web.</p>
+<p><a href="{{'/admin' if admin else '/warga' if session.email else '/'}}">{{'Buka dashboard' if admin else 'Buat laporan' if session.email else 'Masuk untuk melapor'}}</a></p></div>
+<div class="f"><h2>Cara melapor</h2><ol><li>Masuk dengan akun Google.</li><li>Pilih kategori, unggah foto, dan tandai lokasi.</li><li>Tulis uraian singkat, lalu kirim. Kamu mendapat kode laporan.</li><li>Pantau di menu Riwayat.</li></ol></div>
+<div class="f"><h2>Arti status</h2><p><b>Diterima:</b> laporan sudah masuk.<br><b>Diproses:</b> sedang ditangani.<br><b>Selesai:</b> penanganan sudah tuntas.</p></div>
+<div class="f"><h2>Yang perlu diketahui</h2><p>Kategori: {{KATEGORI|join(', ')}}. Maksimal {{batas}} laporan per hari.</p>
+<p>Perangkat desa dapat melihat email, foto, lokasi, dan uraian laporanmu. Uraian laporan juga dapat diproses layanan AI Google untuk membuat rekap. Jangan tulis data pribadi di uraian.</p></div>
+{% endblock %}

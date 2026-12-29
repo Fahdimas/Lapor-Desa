@@ -1,7 +1,7 @@
 {% extends "base.html" %}{% block isi %}
 <article class="{{r.status}}"><h2>{{r.kode}} <span class="tanda">{{r.status}}</span></h2><p>{{r.kategori}}, {{r.dibuat[:16]}} WIB</p><p>{{r.deskripsi}}</p>
 <img src="/foto/{{r.id}}" alt="Foto laporan"><a href="https://www.google.com/maps?q={{r.lat}},{{r.lng}}" target="_blank" rel="noopener">Buka di Google Maps</a>
-{% if admin %}<p>Pelapor: {{(pelapor and pelapor.nama) or r.email}}{% if pelapor and pelapor.hp %}, {{pelapor.hp}}{% endif %}{% if pelapor and pelapor.dusun %}, {{pelapor.dusun}}{% endif %}</p>{% endif %}</article>
+{% if admin %}<p>Pelapor: {{r.email}}</p>{% endif %}</article>
 <div class="f"><h2>Riwayat penanganan</h2><ul class="jejak">
 {% for j in jejak %}<li><strong>{{j.status|capitalize}}</strong> ({{j.waktu[:16]}} WIB)<br>{{j.catatan}}</li>
 {% else %}<li>Belum ada riwayat tercatat. Status sekarang: {{r.status}}.</li>{% endfor %}</ul></div>{% endblock %}

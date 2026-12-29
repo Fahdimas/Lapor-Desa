@@ -31,5 +31,5 @@ nav a{padding:6px 18px;border-radius:999px;background:#eef3fb;color:#0f2a5c;font
 .jejak{list-style:none;padding:0 0 0 18px;border-left:3px solid #f2b705}.jejak li{margin:0 0 14px}
 </style>
 <header><strong style="display:flex;align-items:center;gap:8px"><img src="/logo.png" alt="" width="44" height="44">Lapor Desa Batah Timur</strong>{% if session.email %}<form method="post" action="/logout"><span>{{session.email}}</span><input type="hidden" name="csrf" value="{{session.csrf}}"><button>Keluar</button></form>{% endif %}</header>
-{% if session.email %}<nav>{% if admin %}<a href="/admin">Dashboard</a>{% else %}<a href="/warga">Lapor</a><a href="/riwayat">Riwayat</a>{% endif %}<a href="/profil">Profil</a></nav>{% endif %}
+<nav><a href="/beranda">Beranda</a>{% if not session.email %}<a href="/">Masuk</a>{% elif admin %}<a href="/admin">Dashboard</a>{% else %}<a href="/warga">Lapor</a><a href="/riwayat">Riwayat</a>{% endif %}</nav>
 <main style="{{'max-width:920px' if not session.email}}">{% for m in get_flashed_messages() %}<article role="status">{{m}}</article>{% endfor %}{% block isi %}{% endblock %}</main></html>

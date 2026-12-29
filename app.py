@@ -54,7 +54,6 @@ c = sambung()
 c.execute(f"""CREATE TABLE IF NOT EXISTS laporan(id {'SERIAL' if PG else 'INTEGER'} PRIMARY KEY, kode TEXT UNIQUE,
   email TEXT, kategori TEXT, deskripsi TEXT, lat REAL, lng REAL, foto {'BYTEA' if PG else 'BLOB'}, mime TEXT,
   status TEXT DEFAULT 'diterima', catatan TEXT DEFAULT '', dibuat TEXT, embedding TEXT)""".replace("REAL", "DOUBLE PRECISION"))
-c.execute("CREATE TABLE IF NOT EXISTS profil(email TEXT PRIMARY KEY, nama TEXT, hp TEXT, dusun TEXT)")
 c.execute(f"CREATE TABLE IF NOT EXISTS riwayat(id {'SERIAL' if PG else 'INTEGER'} PRIMARY KEY, laporan_id INTEGER, status TEXT, catatan TEXT, waktu TEXT)")
 c.commit(); c.close()
 KOL = "id,kode,email,kategori,deskripsi,lat,lng,status,catatan,dibuat,embedding"
@@ -86,7 +85,7 @@ def ctx(): return dict(admin=admin(), KATEGORI=KATEGORI, STATUS=STATUS, DEV=DEV)
 
 @app.get("/")
 def index():
-    if "email" in session: return redirect(url_for("dashboard" if admin() else "warga"))
+    if "email" in session: return redirect(url_for("beranda"))
     return render_template("index.html")
 
 @app.get("/login")
@@ -147,21 +146,10 @@ def detail(i):
     r = q(f"SELECT {KOL} FROM laporan WHERE id=?", (i,)).fetchone()
     if not r or not (admin() or r["email"] == session["email"]): abort(404)
     jejak = q("SELECT * FROM riwayat WHERE laporan_id=? ORDER BY id", (i,)).fetchall()
-    pelapor = q("SELECT * FROM profil WHERE email=?", (r["email"],)).fetchone()
-    return render_template("detail.html", r=r, jejak=jejak, pelapor=pelapor)
+    return render_template("detail.html", r=r, jejak=jejak)
 
-@app.route("/profil", methods=["GET", "POST"])
-@wajib()
-def profil():
-    if request.method == "POST":
-        isi = [request.form.get(k, "").strip()[:80] for k in ("nama", "hp", "dusun")]
-        q("INSERT INTO profil(email,nama,hp,dusun) VALUES(?,?,?,?) ON CONFLICT(email) DO UPDATE SET nama=excluded.nama, hp=excluded.hp, dusun=excluded.dusun",
-          (session["email"], *isi))
-        g.db.commit(); flash("Profil disimpan.")
-        return redirect(url_for("profil"))
-    p = q("SELECT * FROM profil WHERE email=?", (session["email"],)).fetchone()
-    jumlah = q("SELECT COUNT(*) AS n FROM laporan WHERE email=?", (session["email"],)).fetchone()["n"]
-    return render_template("profil.html", p=p, jumlah=jumlah)
+@app.get("/beranda")
+def beranda(): return render_template("beranda.html", batas=BATAS_HARIAN)
 
 @app.get("/foto/<int:i>")
 @wajib()
