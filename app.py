@@ -14,7 +14,7 @@ from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Table
 
 load_dotenv()
 E = os.environ.get
-app = Flask(__name__)
+app = Flask(__name__, static_folder="public", static_url_path="")
 app.wsgi_app = ProxyFix(app.wsgi_app, x_proto=1, x_host=1)
 VERCEL = bool(E("VERCEL"))
 if VERCEL and not (E("SECRET_KEY") and E("DATABASE_URL")):

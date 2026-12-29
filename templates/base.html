@@ -1,31 +1,31 @@
 <!doctype html><html lang="id"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Lapor Desa</title>
+<title>Lapor Desa Batah Timur</title><link rel="icon" href="/logo.png">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
-body{margin:0;font:16px/1.6 'Plus Jakarta Sans',system-ui,sans-serif;background:#eef4f1;color:#132a21}
-header{background:#fff;border-bottom:1px solid #d6e3dc;padding:12px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px}
-header strong{font-size:20px;font-weight:800;color:#11634a}
+body{margin:0;font:16px/1.6 'Plus Jakarta Sans',system-ui,sans-serif;background:#eef3fb;color:#132a21}
+header{background:#fff;border-bottom:1px solid #d8e0ef;padding:12px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+header strong{font-size:20px;font-weight:800;color:#0f2a5c}
 header form{display:flex;gap:10px;align-items:center;margin:0;font-size:14px}
 main{max-width:760px;margin:auto;padding:20px 16px}
 h1{font-size:30px;line-height:1.2;font-weight:800;margin:0 0 10px}h2{font-size:20px;margin:8px 0}
 input,select,textarea,button{font:inherit;padding:11px 13px;border:1px solid #c3d5cc;border-radius:10px;background:#fff;color:inherit;max-width:100%}
 textarea,.f input,.f select{width:100%;margin-bottom:12px}
-button{background:#11634a;border-color:#11634a;color:#fff;font-weight:600;cursor:pointer}
+button{background:#0f2a5c;border-color:#0f2a5c;color:#fff;font-weight:600;cursor:pointer}
 :focus-visible{outline:3px solid #f2b705;outline-offset:2px}
-article,.f{background:#fff;padding:20px;margin:14px 0;border:1px solid #d6e3dc;border-radius:16px}
-article{border-left:6px solid #9db3a8}article.diproses{border-left-color:#f2b705}article.selesai{border-left-color:#11634a}
+article,.f{background:#fff;padding:20px;margin:14px 0;border:1px solid #d8e0ef;border-radius:16px}
+article{border-left:6px solid #9db3a8}article.diproses{border-left-color:#f2b705}article.selesai{border-left-color:#0f2a5c}
 article img{max-width:100%;width:260px;border-radius:10px;display:block;margin:10px 0}
-.masuk{display:grid;grid-template-columns:1fr 1fr;max-width:880px;margin:5vh auto;background:#fff;border-radius:24px;overflow:hidden;border:1px solid #d6e3dc}
-.sisi{background:#11634a;color:#fff;padding:40px}.sisi li{margin:10px 0}
+.masuk{display:grid;grid-template-columns:1fr 1fr;max-width:880px;margin:5vh auto;background:#fff;border-radius:24px;overflow:hidden;border:1px solid #d8e0ef}
+.sisi{background:#0f2a5c;color:#fff;padding:40px}.sisi li{margin:10px 0}
 .isi{padding:40px;display:flex;flex-direction:column;justify-content:center}
 .google{display:flex;justify-content:center;align-items:center;gap:12px;padding:13px;margin:12px 0;border:1px solid #747775;border-radius:999px;color:#1f1f1f;font-weight:600;text-decoration:none}
 .google:hover{background:#f4f7fc}.kecil{font-size:13px;color:#52665d}
 @media(max-width:700px){.masuk{grid-template-columns:1fr;margin:0}.sisi,.isi{padding:26px}}
-.angka{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.angka div{background:#fff;border:1px solid #d6e3dc;border-radius:14px;padding:12px;text-align:center;font-size:13px}.angka b{display:block;font-size:28px;color:#11634a}
-.tanda{float:right;font-size:13px;font-weight:600;background:#eef4f1;border-radius:999px;padding:2px 12px}
+.angka{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.angka div{background:#fff;border:1px solid #d8e0ef;border-radius:14px;padding:12px;text-align:center;font-size:13px}.angka b{display:block;font-size:28px;color:#0f2a5c}
+.tanda{float:right;font-size:13px;font-weight:600;background:#eef3fb;border-radius:999px;padding:2px 12px}
 header span{overflow:hidden;text-overflow:ellipsis;max-width:45vw}
 @media(max-width:500px){.angka{grid-template-columns:1fr 1fr}}
 </style>
-<header><strong>Lapor Desa</strong>{% if session.email %}<form method="post" action="/logout"><span>{{session.email}}</span><input type="hidden" name="csrf" value="{{session.csrf}}"><button>Keluar</button></form>{% endif %}</header>
+<header><strong style="display:flex;align-items:center;gap:8px"><img src="/logo.png" alt="" width="44" height="44">Lapor Desa Batah Timur</strong>{% if session.email %}<form method="post" action="/logout"><span>{{session.email}}</span><input type="hidden" name="csrf" value="{{session.csrf}}"><button>Keluar</button></form>{% endif %}</header>
 <main style="{{'max-width:920px' if not session.email}}">{% for m in get_flashed_messages() %}<article role="status">{{m}}</article>{% endfor %}{% block isi %}{% endblock %}</main></html>
